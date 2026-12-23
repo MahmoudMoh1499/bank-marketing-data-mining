@@ -1,0 +1,35 @@
+antecedents_str,consequents_str,antecedent_len,consequent_len,support,confidence,lift,leverage,conviction
+"macro_emp=Low_lt5100, poutcome=success",y=yes,2,1,0.0216,0.6659,5.9107,0.018,2.6561
+"default=no, poutcome=success",y=yes,2,1,0.021,0.6591,5.8498,0.0174,2.6026
+"macro_emp=Low_lt5100, pdays_status=Recent_0_27d",y=yes,2,1,0.0234,0.6514,5.7814,0.0194,2.5451
+poutcome=success,y=yes,1,1,0.0217,0.6511,5.7795,0.018,2.5435
+"default=no, pdays_status=Recent_0_27d",y=yes,2,1,0.0228,0.6458,5.7318,0.0188,2.5049
+pdays_status=Recent_0_27d,y=yes,1,1,0.0235,0.6383,5.6654,0.0193,2.4531
+"age_group=Senior_56_plus, macro_emp=Low_lt5100",y=yes,2,1,0.0155,0.3988,3.5394,0.0112,1.4758
+"education=university.degree, macro_emp=Low_lt5100",y=yes,2,1,0.0304,0.2989,2.6531,0.0189,1.2656
+"job=admin., macro_emp=Low_lt5100",y=yes,2,1,0.0247,0.2826,2.5081,0.0148,1.2368
+"campaign_group=1_call, macro_emp=Low_lt5100",y=yes,2,1,0.0427,0.2672,2.3714,0.0247,1.2108
+"age_group=Senior_56_plus, contact=cellular",y=yes,2,1,0.0159,0.2663,2.3636,0.0092,1.2094
+"macro_emp=Low_lt5100, marital=single",y=yes,2,1,0.0306,0.2652,2.354,0.0176,1.2076
+"default=no, macro_emp=Low_lt5100",y=yes,2,1,0.0768,0.262,2.3256,0.0438,1.2024
+"age_group=Senior_56_plus, default=no",y=yes,2,1,0.0161,0.2564,2.2756,0.009,1.1933
+"contact=cellular, macro_emp=Low_lt5100",y=yes,2,1,0.0741,0.2509,2.2269,0.0408,1.1845
+macro_emp=Mid_5100_5200,y=no,1,1,0.2667,0.9587,1.0804,0.0199,2.7282
+default=unknown,y=no,1,1,0.198,0.9485,1.0689,0.0128,2.1861
+contact=telephone,y=no,1,1,0.3462,0.9477,1.068,0.022,2.1532
+macro_emp=High_ge5200,y=no,1,1,0.3731,0.9466,1.0668,0.0234,2.1112
+campaign_group=6_plus_calls,y=no,1,1,0.0777,0.9451,1.065,0.0047,2.0503
+job=blue-collar,y=no,1,1,0.2092,0.931,1.0493,0.0098,1.634
+education=basic.9y,y=no,1,1,0.1353,0.9218,1.0388,0.0051,1.4398
+job=services,y=no,1,1,0.0885,0.9186,1.0352,0.003,1.3837
+education=basic.6y,y=no,1,1,0.0511,0.9179,1.0345,0.0017,1.3729
+"job=technician, marital=divorced",y=no,2,1,0.0172,0.9159,1.0322,0.0005,1.3398
+job=entrepreneur,y=no,1,1,0.0323,0.9148,1.031,0.001,1.3229
+"age_group=YoungAdult_26_35, marital=divorced",y=no,2,1,0.0205,0.9146,1.0307,0.0006,1.3192
+age_group=MidCareer_36_55,y=no,1,1,0.4682,0.9142,1.0303,0.0138,1.3132
+campaign_group=4_5_calls,y=no,1,1,0.0942,0.9132,1.0291,0.0027,1.2973
+poutcome=nonexistent,y=no,1,1,0.7871,0.9117,1.0274,0.021,1.2756
+"education=high.school, marital=divorced",y=no,2,1,0.0264,0.9102,1.0258,0.0007,1.2551
+"job=self-employed, marital=married",y=no,2,1,0.02,0.9093,1.0247,0.0005,1.242
+"education=high.school, marital=married",y=no,2,1,0.1137,0.9079,1.0232,0.0026,1.2232
+pdays_status=Never_999,y=no,1,1,0.874,0.9074,1.0226,0.0193,1.2169

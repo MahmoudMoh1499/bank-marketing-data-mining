@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Marketing Data Mining — Interactive Study &amp; Viva Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="lang-both">
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Course Sections">
+      <div class="sidebar-brand">
+        <h1>Bank Marketing Data Mining</h1>
+        <p>Interactive Study &amp; Viva Guide (Parts A–D)</p>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-label">
+          <span>Study Progress</span>
+          <span id="progress-text">0 / 8 (0%)</span>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+
+      <ul class="nav-list">
+        <li><button class="nav-btn active" data-section="overview"><span>1. Project Overview</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="part-a"><span>2. Part A: Data &amp; Prep</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="part-b"><span>3. Part B: Classification</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="part-c"><span>4. Part C: K-Means</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="part-d"><span>5. Part D: Apriori Rules</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="comparison"><span>6. Cross-Comparison</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="viva"><span>7. Viva Bank &amp; Quiz</span><span class="nav-check"></span></button></li>
+        <li><button class="nav-btn" data-section="revision"><span>8. Final Revision</span><span class="nav-check"></span></button></li>
+      </ul>
+
+      <div class="sidebar-footer">
+        UCI Bank Marketing (<code>bank-additional-full.csv</code>)<br />
+        Verified Outputs • 41,176 Deduplicated Rows
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Top Utility Bar -->
+      <header class="topbar">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+        <div class="search-wrap">
+          <input id="global-search" class="search-input" type="search" placeholder="Search concepts, formulas, or viva questions (e.g., lift, pdays, K=6, MLP)..." aria-label="Search study content" />
+          <div id="search-results" class="search-results"></div>
+        </div>
+        <div class="topbar-controls">
+          <div class="pill-group" role="group" aria-label="Language Display Mode">
+            <button class="pill-btn active" data-lang-mode="both">EN + عربي</button>
+            <button class="pill-btn" data-lang-mode="en">EN</button>
+            <button class="pill-btn" data-lang-mode="ar">عربي</button>
+          </div>
+          <button id="theme-toggle" class="btn btn-sm" aria-label="Toggle Theme">🌙 Dark</button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- ===============================================================
+             SECTION 1: PROJECT OVERVIEW
+             =============================================================== -->
+        <section id="sec-overview" class="page-section active">
+          <div class="section-header">
+            <div>
+              <h2>1. Project Overview</h2>
+              <p>Customer Behavior Analysis and Term Deposit Subscription Prediction — UCI Bank Marketing</p>
+            </div>
+            <button class="btn btn-complete" data-complete="overview">Mark Section Completed</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:1.1rem;">
+            <div class="kpi-card"><div class="kpi-val">41,188 → 41,176</div><div class="kpi-lbl">Original → Deduplicated Rows</div></div>
+            <div class="kpi-card accent"><div class="kpi-val">20 + 1</div><div class="kpi-lbl">Input Features + Target (y)</div></div>
+            <div class="kpi-card danger"><div class="kpi-val">88.73% / 11.27%</div><div class="kpi-lbl">Class Imbalance (7.88 : 1)</div></div>
+            <div class="kpi-card green"><div class="kpi-val">4 Techniques</div><div class="kpi-lbl">EDA, Classification, K-Means, Apriori</div></div>
+          </div>
+
+          <div class="card">
+            <h3>Main Research Question &amp; Business Problem</h3>
+            <div class="en-block">
+              <span class="lang-tag">Simple English</span>
+              <p><strong>Research Question:</strong> <em>How can different data mining techniques be used to analyze customer behavior, predict term deposit subscription, and discover meaningful patterns in bank marketing data?</em></p>
+              <p style="margin-top:0.35rem;"><strong>Business Problem:</strong> Calling every bank client in telemarketing campaigns is expensive and causes call fatigue. Using Portuguese bank campaign records (May 2008 – Nov 2010), we aim to predict subscription <strong>before calling</strong> (Part B), discover customer segments without <code>y</code> (Part C), and uncover transparent if–then rules (Part D).</p>
+            </div>
+            <div class="ar-block">
+              <span class="lang-tag">بالعامية المصرية</span>
+              <p><strong>فكرة المشروع ببساطة:</strong> البنك بيعمل مكالمات تسويقية عشان يبيع ودائع بنكية (Term Deposits)، بس الاتصال بكل العملاء مكلف وبيزهّق الناس. إحنا بنستخدم 4 تقنيات Data Mining على بيانات 41,188 عميل عشان: نفهم البيانات (Part A)، نتوقع مين هيشترك قبل ما نتصل (Part B)، نقسم العملاء لشرائح من غير ما نعرف النتيجة (Part C)، ونكتشف قواعد ارتباط واضحة (Part D).</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Interactive End-to-End Project Workflow (Click Any Step)</h3>
+            <div class="workflow">
+              <div class="wf-step" data-jump="part-a"><div class="wf-num">1</div><div class="wf-title">Dataset</div><div class="wf-sub">41,188 × 21 CSV</div></div>
+              <div class="wf-step" data-jump="part-a"><div class="wf-num">2</div><div class="wf-title">Preparation</div><div class="wf-sub">Dedup, pdays, No duration</div></div>
+              <div class="wf-step" data-jump="part-b"><div class="wf-num">3</div><div class="wf-title">Classification</div><div class="wf-sub">DT (F1 0.522) &amp; MLP</div></div>
+              <div class="wf-step" data-jump="part-c"><div class="wf-num">4</div><div class="wf-title">Clustering</div><div class="wf-sub">K-Means (K=6, No y)</div></div>
+              <div class="wf-step" data-jump="part-d"><div class="wf-num">5</div><div class="wf-title">Apriori Rules</div><div class="wf-sub">34 Sub + 48 Profile</div></div>
+              <div class="wf-step" data-jump="comparison"><div class="wf-num">6</div><div class="wf-title">Conclusions</div><div class="wf-sub">Synthesis &amp; ROI</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 2: PART A — DATA UNDERSTANDING & PREPARATION
+             =============================================================== -->
+        <section id="sec-part-a" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>2. Part A: Data Understanding &amp; Preparation</h2>
+              <p>Every cleaning, encoding, scaling, and anti-leakage decision explained in English &amp; Egyptian Arabic</p>
+            </div>
+            <button class="btn btn-complete" data-complete="part-a">Mark Section Completed</button>
+          </div>
+
+          <!-- Interactive Labs for Part A -->
+          <div class="grid-2" style="margin-bottom:1.1rem;">
+            <div class="card">
+              <h3>Interactive Lab 1: Class Imbalance Trap</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Test set has <code>8,236</code> rows (<code>7,308</code> No, <code>928</code> Yes). Slide Recall on <code>y=yes</code> to see why even 0% recall still yields 88.73% accuracy!</p>
+              <div class="field" style="margin-top:0.65rem;">
+                <label for="imb-recall-slider">Simulated Recall on Minority Class ('yes'):</label>
+                <input id="imb-recall-slider" type="range" min="0" max="100" value="0" />
+              </div>
+              <div id="imb-output" class="calc-output"></div>
+            </div>
+
+            <div class="card">
+              <h3>Interactive Lab 2: Data Leakage (`duration`) Toggle</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);">Toggle <code>duration</code> to see why post-call variables invalidate pre-call predictive models.</p>
+              <label style="display:flex;align-items:center;gap:0.5rem;margin:0.7rem 0;font-weight:600;cursor:pointer;">
+                <input id="leak-toggle" type="checkbox" />
+                Include post-call <code>duration</code> feature (Demonstrate Leakage)
+              </label>
+              <div id="leak-output"></div>
+            </div>
+
+            <div class="card">
+              <h3>Interactive Lab 3: OneHotEncoder (`unknown` Retained)</h3>
+              <div class="field">
+                <label for="ohe-select">Select a customer's <code>job</code> value:</label>
+                <select id="ohe-select">
+                  <option value="admin.">admin.</option>
+                  <option value="blue-collar">blue-collar</option>
+                  <option value="retired">retired</option>
+                  <option value="student">student</option>
+                  <option value="unknown">unknown (kept as valid category)</option>
+                </select>
+              </div>
+              <div id="ohe-output"></div>
+            </div>
+
+            <div class="card">
+              <h3>Interactive Lab 4: StandardScaler (Real Dataset Stats)</h3>
+              <div class="calc-grid">
+                <div class="field"><label for="sc-age">Customer <code>age</code> (years)</label><input id="sc-age" type="number" value="68" /></div>
+                <div class="field"><label for="sc-nr"><code>nr.employed</code> (thousands)</label><input id="sc-nr" type="number" step="0.1" value="5008.7" /></div>
+              </div>
+              <div id="sc-output" class="calc-output"></div>
+            </div>
+          </div>
+
+          <h3 style="margin:1rem 0 0.7rem;color:var(--navy);">All 13 Part A Concepts (With Project Examples &amp; Viva Questions)</h3>
+          <div id="parta-topics" class="topic-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 3: PART B — CLASSIFICATION
+             =============================================================== -->
+        <section id="sec-part-b" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>3. Part B: Classification (Decision Tree vs. Neural Network)</h2>
+              <p>Stratified 80/20 split (32,940 train / 8,236 test), 5-fold CV on train only, zero leakage</p>
+            </div>
+            <button class="btn btn-complete" data-complete="part-b">Mark Section Completed</button>
+          </div>
+
+          <div class="card">
+            <h3>Verified Held-Out Test Set Comparison (n = 8,236; 928 actual 'yes')</h3>
+            <div id="partb-chart" class="chart-box"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Model</th><th>Accuracy</th><th>Precision (yes)</th><th>Recall (yes)</th><th>F1 (yes)</th><th>ROC-AUC</th><th>PR-AUC</th><th>TN / FP / FN / TP</th></tr>
+                </thead>
+                <tbody id="partb-models-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Interactive Confusion Matrix &amp; Classification Metrics Calculator</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.55rem;">Enter custom counts or load any of our actual Part B test confusion matrices:</p>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+              <button class="btn btn-sm btn-primary" data-cm-preset="0">Load Balanced DT</button>
+              <button class="btn btn-sm" data-cm-preset="1">Load MLP (t=0.22)</button>
+              <button class="btn btn-sm" data-cm-preset="2">Load Unweighted DT</button>
+              <button class="btn btn-sm" data-cm-preset="3">Load MLP (t=0.50)</button>
+              <button class="btn btn-sm" data-cm-preset="4">Load Dummy Baseline</button>
+            </div>
+            <div class="calc-grid">
+              <div class="field"><label for="cm-tp">TP (True Positives)</label><input id="cm-tp" type="number" min="0" value="562" /></div>
+              <div class="field"><label for="cm-tn">TN (True Negatives)</label><input id="cm-tn" type="number" min="0" value="6646" /></div>
+              <div class="field"><label for="cm-fp">FP (False Positives)</label><input id="cm-fp" type="number" min="0" value="662" /></div>
+              <div class="field"><label for="cm-fn">FN (False Negatives)</label><input id="cm-fn" type="number" min="0" value="366" /></div>
+            </div>
+            <div id="cm-error" class="error-msg"></div>
+            <div id="cm-results" class="calc-output"></div>
+          </div>
+
+          <div id="partb-topics" class="topic-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 4: PART C — K-MEANS CLUSTERING
+             =============================================================== -->
+        <section id="sec-part-c" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>4. Part C: Customer Segmentation Using K-Means</h2>
+              <p>Unsupervised clustering on 41,176 customers (16 → 59 features; y and duration strictly excluded)</p>
+            </div>
+            <button class="btn btn-complete" data-complete="part-c">Mark Section Completed</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:1.1rem;">
+            <div class="kpi-card"><div class="kpi-val">K = 6</div><div class="kpi-lbl">n_init=20, max_iter=300, seed=42</div></div>
+            <div class="kpi-card green"><div class="kpi-val">286,103.35</div><div class="kpi-lbl">Final Inertia (11 Iterations)</div></div>
+            <div class="kpi-card accent"><div class="kpi-val">0.1203</div><div class="kpi-lbl">Silhouette (5,000-Row Sample)</div></div>
+            <div class="kpi-card"><div class="kpi-val">33.17%</div><div class="kpi-lbl">2D PCA Variance (Viz Only)</div></div>
+          </div>
+
+          <div class="card">
+            <h3>Verified Elbow &amp; Silhouette Curves (K = 2..10 from <code>clustering_metrics.csv</code>)</h3>
+            <div id="partc-elbow-sil-chart"></div>
+          </div>
+
+          <div class="card">
+            <h3>Verified 6 Clusters &amp; Post-Hoc Subscription Rates (y Excluded During Clustering)</h3>
+            <div class="callout success"><strong>Key Finding:</strong> Clusters 4 (63.83%), 1 (21.50%), and 5 (12.97%) represent only <strong>34.16%</strong> of customers yet capture <strong>71.48%</strong> (3,316 / 4,639) of all subscriptions!</div>
+            <div id="partc-sub-chart" class="chart-box"></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cluster</th><th>Customers</th><th>Share</th><th>Key Target-Free Characteristics</th><th>Subscribed (yes)</th><th>Post-Hoc Sub Rate</th></tr></thead>
+                <tbody id="partc-clusters-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive Educational K-Means Simulation -->
+          <div class="card">
+            <h3>Interactive K-Means Simulation (Step-by-Step)</h3>
+            <div class="callout sim"><strong>Educational Simulation Only:</strong> This 2D sandbox uses synthetic illustrative points (<strong>NOT actual project data</strong>) so you can visually watch Centroid Assignment, Centroid Update, and Convergence!</div>
+            <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;margin:0.6rem 0;">
+              <label for="sim-k-select" style="font-size:0.84rem;font-weight:600;">Clusters (K):</label>
+              <select id="sim-k-select" style="padding:0.35rem 0.6rem;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);">
+                <option value="2">K = 2</option>
+                <option value="3" selected>K = 3</option>
+                <option value="4">K = 4</option>
+                <option value="5">K = 5</option>
+              </select>
+              <button id="sim-step-assign" class="btn btn-sm btn-primary">1. Assign Nearest</button>
+              <button id="sim-step-update" class="btn btn-sm btn-primary">2. Update Centroids</button>
+              <button id="sim-run" class="btn btn-sm btn-success">Run to Convergence</button>
+              <button id="sim-reset" class="btn btn-sm">Reset</button>
+            </div>
+            <canvas id="kmeans-sim-canvas" class="kmeans-canvas" width="620" height="340"></canvas>
+            <p id="sim-status" style="margin-top:0.5rem;font-size:0.86rem;font-weight:600;color:var(--navy);"></p>
+          </div>
+
+          <div id="partc-topics" class="topic-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 5: PART D — APRIORI ASSOCIATION RULE MINING
+             =============================================================== -->
+        <section id="sec-part-d" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>5. Part D: Association Rule Mining (Apriori)</h2>
+              <p>Dual-Track Apriori on 41,176 transactions — Track 1 (Subscription) &amp; Track 2 (Target-Free Profiles)</p>
+            </div>
+            <button class="btn btn-complete" data-complete="part-d">Mark Section Completed</button>
+          </div>
+
+          <div class="grid-4" style="margin-bottom:1.1rem;">
+            <div class="kpi-card"><div class="kpi-val">4,321</div><div class="kpi-lbl">Track 1 Frequent Itemsets (sup=0.015)</div></div>
+            <div class="kpi-card accent"><div class="kpi-val">34 Rules</div><div class="kpi-lbl">Track 1: 15 y=yes + 19 y=no</div></div>
+            <div class="kpi-card green"><div class="kpi-val">48 Rules</div><div class="kpi-lbl">Track 2 Profile Rules (No y, sup=0.05)</div></div>
+            <div class="kpi-card danger"><div class="kpi-val">1.127 Max Lift</div><div class="kpi-lbl">Mathematical Ceiling for y=no</div></div>
+          </div>
+
+          <!-- Interactive Rule Explorer (Loads Actual Project CSVs) -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin-bottom:0.6rem;">
+              <h3>Interactive Apriori Rule Explorer (Actual Verified CSV Deliverables)</h3>
+              <span id="csv-source-badge" class="meta-pill">Loading CSVs...</span>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap;">
+              <button id="tab-track1" class="btn btn-sm btn-primary active">Track 1: Subscription Rules (34)</button>
+              <button id="tab-track2" class="btn btn-sm">Track 2: Customer Profile Rules — No y (48)</button>
+              <button id="filter-reset" class="btn btn-sm">Reset Filters</button>
+            </div>
+            <div class="calc-grid">
+              <div class="field"><label for="filter-sup">Min Support (0–1)</label><input id="filter-sup" type="number" step="0.005" min="0" max="1" value="0.015" /></div>
+              <div class="field"><label for="filter-conf">Min Confidence (0–1)</label><input id="filter-conf" type="number" step="0.05" min="0" max="1" value="0.25" /></div>
+              <div class="field"><label for="filter-lift">Min Lift</label><input id="filter-lift" type="number" step="0.05" min="0" value="1.02" /></div>
+              <div id="filter-cons-wrap" class="field">
+                <label for="filter-cons">Consequent</label>
+                <select id="filter-cons">
+                  <option value="all">All (y=yes &amp; y=no)</option>
+                  <option value="y=yes">y=yes only</option>
+                  <option value="y=no">y=no only</option>
+                </select>
+              </div>
+              <div class="field"><label for="filter-search">Search Item</label><input id="filter-search" type="search" placeholder="e.g., poutcome, Senior, telephone" /></div>
+            </div>
+            <p id="rules-count" style="font-size:0.82rem;color:var(--text-muted);margin:0.4rem 0;"></p>
+            <div class="table-wrap" style="max-height:310px;overflow-y:auto;">
+              <table>
+                <thead><tr><th>Antecedent(s)</th><th>Consequent</th><th>Support</th><th>Confidence</th><th>Lift</th><th>Leverage</th></tr></thead>
+                <tbody id="rules-tbody"></tbody>
+              </table>
+            </div>
+            <div id="rule-interpretation" style="margin-top:0.9rem;"></div>
+          </div>
+
+          <!-- Interactive Support/Confidence/Lift/Leverage Calculator -->
+          <div class="card">
+            <h3>Interactive Support, Confidence, Lift &amp; Leverage Calculator</h3>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+              <button class="btn btn-sm btn-primary" data-ap-preset="success_yes">Preset: poutcome=success → y=yes</button>
+              <button class="btn btn-sm" data-ap-preset="telephone_no">Preset: contact=telephone → y=no</button>
+              <button class="btn btn-sm" data-ap-preset="prof_tech">Preset: professional.course → technician</button>
+            </div>
+            <div class="calc-grid">
+              <div class="field"><label for="ap-n">Total Transactions (N)</label><input id="ap-n" type="number" value="41176" /></div>
+              <div class="field"><label for="ap-x">Count(X) — Antecedent</label><input id="ap-x" type="number" value="1373" /></div>
+              <div class="field"><label for="ap-y">Count(Y) — Consequent</label><input id="ap-y" type="number" value="4639" /></div>
+              <div class="field"><label for="ap-xy">Count(X ∩ Y) — Both</label><input id="ap-xy" type="number" value="894" /></div>
+            </div>
+            <div id="ap-error" class="error-msg"></div>
+            <div id="ap-results" class="calc-output"></div>
+          </div>
+
+          <div id="partd-topics" class="topic-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 6: CROSS-TECHNIQUE COMPARISON
+             =============================================================== -->
+        <section id="sec-comparison" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>6. Cross-Technique Comparison (Parts A, B, C &amp; D)</h2>
+              <p>How all four project phases complement each other and converge on the exact same business drivers</p>
+            </div>
+            <button class="btn btn-complete" data-complete="comparison">Mark Section Completed</button>
+          </div>
+
+          <div class="card">
+            <h3>Unified Project Comparison Matrix</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Dimension</th><th>Part A: EDA &amp; Prep</th><th>Part B: Classification</th><th>Part C: K-Means (K=6)</th><th>Part D: Apriori Rules</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Role</strong></td><td>Understand &amp; clean data</td><td>Predict individual outcomes</td><td>Discover customer segments</td><td>Discover co-occurrence rules</td></tr>
+                  <tr><td><strong>Uses Target y?</strong></td><td>For EDA visualization only</td><td>Yes (Supervised train &amp; test)</td><td>No (Post-hoc profiling only)</td><td>Track 1: consequent only; Track 2: No</td></tr>
+                  <tr><td><strong>Verified Headline Result</strong></td><td>7.88:1 imbalance; 25.98% unknown; duration r=+0.405</td><td>Balanced DT: F1=0.5223, Rec=60.56%, AUC=0.8003</td><td>C4+C1+C5 = 34.16% rows → 71.48% subscriptions</td><td>Low_emp+success → yes (Lift 5.91); telephone → no (94.8%)</td></tr>
+                  <tr><td><strong>Business Value</strong></td><td>Prevent leakage &amp; bad bins</td><td>Daily pre-call lead scoring</td><td>Portfolio &amp; channel strategy</td><td>Transparent marketing rules</td></tr>
+                  <tr><td><strong>Main Limitation</strong></td><td>Descriptive only</td><td>Imbalance tuning; in-period split</td><td>Modest Silhouette (0.1203) on mixed data</td><td>Binning sensitivity; non-causal</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="ar-block" style="margin-top:0.9rem;">
+              <span class="lang-tag">الخلاصة بالعربي</span>
+              <p>أجمل نقطة تقولها في المناقشة: الأربع أجزاء المستقلين (EDA + Decision Tree + K-Means + Apriori) اتفقوا على نفس الـ 4 عوامل بالظبط: (1) النجاح في حملة سابقة، (2) الفترة الاقتصادية المنخفضة <code>nr.employed &lt; 5100</code>، (3) الموبايل مقابل الأرضي، و(4) تقليل تكرار المكالمات عشان الـ call fatigue!</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 7: VIVA PREPARATION & INTERACTIVE QUIZ
+             =============================================================== -->
+        <section id="sec-viva" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>7. Viva Preparation Bank &amp; Interactive Quiz</h2>
+              <p>20 curated instructor questions (Parts A–D) + randomized 16-question MCQ practice quiz</p>
+            </div>
+            <button class="btn btn-complete" data-complete="viva">Mark Section Completed</button>
+          </div>
+
+          <!-- Interactive Quiz -->
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.7rem;">
+              <h3>Interactive Project Quiz (Randomized)</h3>
+              <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+                <span id="quiz-score-badge" class="meta-pill">Score: 0 / 16</span>
+                <span id="quiz-best-badge" class="meta-pill beginner">Best Full Score: —</span>
+                <button id="quiz-retry-wrong" class="btn btn-sm" disabled>Retry Incorrect</button>
+                <button id="quiz-restart" class="btn btn-sm btn-primary">Restart Randomized</button>
+              </div>
+            </div>
+            <div id="quiz-box"></div>
+          </div>
+
+          <!-- Viva Bank -->
+          <div class="card">
+            <h3>Comprehensive Viva Question Bank (20 Questions)</h3>
+            <div class="calc-grid" style="margin-bottom:0.6rem;">
+              <div class="field">
+                <label for="viva-part-filter">Filter by Part</label>
+                <select id="viva-part-filter">
+                  <option value="ALL">All Parts (A–D)</option>
+                  <option value="A">Part A (EDA &amp; Prep)</option>
+                  <option value="B">Part B (Classification)</option>
+                  <option value="C">Part C (K-Means)</option>
+                  <option value="D">Part D (Apriori)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="viva-diff-filter">Difficulty</label>
+                <select id="viva-diff-filter">
+                  <option value="ALL">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="viva-search">Search Questions</label>
+                <input id="viva-search" type="search" placeholder="Search keyword (e.g., leakage, K=6, lift)..." />
+              </div>
+            </div>
+            <p id="viva-count" style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.65rem;"></p>
+            <div id="viva-list"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             SECTION 8: FINAL REVISION SHEET
+             =============================================================== -->
+        <section id="sec-revision" class="page-section">
+          <div class="section-header">
+            <div>
+              <h2>8. Final 5-Minute Revision Sheet</h2>
+              <p>Key numbers, formulas, common mistakes, plus 30-second and 2-minute spoken pitches</p>
+            </div>
+            <button class="btn btn-complete" data-complete="revision">Mark Section Completed</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Must-Remember Numbers</h3>
+              <ul style="padding-left:1.15rem;font-size:0.88rem;line-height:1.8;">
+                <li><strong>Dataset:</strong> <code>41,188</code> raw → <code>-12</code> dups → <strong><code>41,176</code></strong> rows; <code>88.73% No</code> / <code>11.27% Yes</code> (<code>7.88:1</code>).</li>
+                <li><strong>Part A:</strong> <code>25.98%</code> ≥1 <code>unknown</code>; <code>96.32%</code> <code>pdays=999</code> (real <code>0–27d</code>); <code>duration</code> excluded (<code>r=+0.405</code>).</li>
+                <li><strong>Part B (80/20 split, n_test=8,236):</strong> Balanced DT wins (<strong>F1 0.5223</strong>, <strong>Recall 60.56%</strong>, <strong>ROC-AUC 0.8003</strong>); MLP CV-tuned <code>t=0.22</code> (F1 0.4706); Dummy (Acc 88.73%, F1 0.000).</li>
+                <li><strong>Part C (K=6, 59 features, no y):</strong> Converged in <code>11</code> iters, Inertia <code>286,103.35</code>, Silhouette <code>0.1203</code>, PCA <code>33.17%</code>; <strong>C4+C1+C5 = 34.16% → 71.48% of subscriptions</strong>.</li>
+                <li><strong>Part D (Apriori, max_len=3):</strong> Track 1 (<code>sup=0.015</code>) → <code>4,321</code> itemsets, <code>15 y=yes</code> (max Lift <code>5.91</code>) + <code>19 y=no</code> (max Lift <code>1.08 / 1.127</code>); Track 2 (<code>sup=0.05</code>, no <code>y</code>) → <code>48</code> profile rules (max Lift <code>4.00</code>).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>Essential Formulas &amp; Common Viva Mistakes</h3>
+              <div style="margin-bottom:0.7rem;">
+                <span class="formula-pill">Precision = TP / (TP + FP)</span>
+                <span class="formula-pill">Recall = TP / (TP + FN)</span>
+                <span class="formula-pill">F1 = 2·P·R / (P + R)</span>
+                <span class="formula-pill">z = (x - μ) / σ</span>
+                <span class="formula-pill">Support = P(X ∩ Y)</span>
+                <span class="formula-pill">Confidence = P(X ∩ Y) / P(X)</span>
+                <span class="formula-pill">Lift = Conf / P(Y)</span>
+                <span class="formula-pill">Max Lift(y=no) = 1 / 0.8873 = 1.127</span>
+              </div>
+              <h4>Common Mistakes to Avoid in the Viva:</h4>
+              <ul style="padding-left:1.15rem;font-size:0.86rem;color:var(--danger);line-height:1.7;">
+                <li>Never say K-Means was trained on PCA (PCA was 2D visualization ONLY).</li>
+                <li>Never say K-Means or Apriori predicts subscription or proves causation.</li>
+                <li>Never claim <code>pdays_status</code> and <code>poutcome</code> are identical (90.6% overlap, not 100%).</li>
+                <li>Never judge imbalanced models by Accuracy alone!</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>30-Second Elevator Pitch (Memorize This!)</h3>
+            <div class="en-block">
+              <span class="lang-tag">30-Second English Script</span>
+              <p>"We analyzed 41,176 Portuguese bank telemarketing customers (11.27% subscription rate) while strictly excluding call duration to prevent leakage. In Part B, our pruned Balanced Decision Tree led minority-class prediction with 0.522 F1, 60.6% recall, and 0.800 ROC-AUC. In Part C, target-free K-Means (K=6) uncovered three segments covering just 34% of customers that hold 71.5% of subscriptions. In Part D, dual-track Apriori confirmed high-lift rules around prior success (Lift 5.91) and low employment, while identifying landline and repeated calling as major cost-saving targets."</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>2-Minute Full Project Explanation</h3>
+            <div class="en-block">
+              <span class="lang-tag">2-Minute English Script</span>
+              <p>"Our project investigates how Classification, Clustering, and Association Rule Mining can improve bank term-deposit telemarketing on the UCI Bank Marketing dataset (41,188 raw records, 41,176 after removing 12 exact duplicates). Part A revealed a 7.88-to-1 class imbalance (11.27% 'yes'), informative 'unknown' values in 25.98% of rows (which we retained), the pdays=999 sentinel in 96.32% of rows (which we engineered cleanly), severe macroeconomic multicollinearity, and post-call data leakage in duration—which we strictly excluded everywhere.</p>
+              <p style="margin-top:0.45rem;">In Part B, we built leak-free Pipelines on a single stratified 80/20 split with 5-fold CV on training data only. While DummyClassifier hit 88.73% accuracy with 0% recall, our pruned Balanced Decision Tree achieved the best F1 (0.5223), recall (60.56%), and ROC-AUC (0.8003). For MLPClassifier, we resolved convergence warnings at max_iter=200 with early stopping and applied train-only out-of-fold threshold tuning (t=0.22), raising F1 from 0.336 to 0.471.</p>
+              <p style="margin-top:0.45rem;">In Part C, we ran target-free K-Means on 59 features and selected K=6 as a practical compromise over K=2's 96-to-4 split. Post-hoc profiling revealed over 16x separation in subscription rates, with Clusters 4, 1, and 5 capturing 71.48% of subscriptions from just 34.16% of customers. Finally, in Part D, dual-track Apriori mined 15 y=yes rules (max Lift 5.91) and 19 y=no rules using mathematically separate lift bounds (since max lift for y=no is 1.127), plus 48 target-free profile rules. Together, all four parts converge on prioritizing prior successes and cellular outreach during favorable economic regimes while capping repeated calls and reducing landline cold dialing."</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts (order matters: data -> content -> modules -> app) -->
+  <script src="js/project-data.js"></script>
+  <script src="js/content-data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/calculators.js"></script>
+  <script src="js/rule-explorer.js"></script>
+  <script src="js/viva-quiz.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

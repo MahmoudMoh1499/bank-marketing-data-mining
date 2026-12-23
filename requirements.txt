@@ -1,0 +1,22 @@
+# Core data analysis and numerical computing
+pandas>=2.2.0
+numpy>=2.0.0
+
+# Machine learning and evaluation (Part B)
+scikit-learn>=1.5.0
+
+# Visualization
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Notebook environment and execution
+jupyter>=1.1.0
+ipykernel>=6.29.0
+nbformat>=5.10.0
+nbconvert>=7.16.0
+
+# Presentation generation
+python-pptx>=1.0.0
+
+# Association Rule Mining (Part D)
+mlxtend>=0.23.0
